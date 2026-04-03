@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIML | The Convergence of Law and Logic</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --bg: #020205;
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --accent: #ff007f;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { cursor: crosshair; box-sizing: border-box; }
+        body, html { 
+            margin: 0; padding: 0; background: var(--bg); color: #fff;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden; scroll-behavior: smooth;
+        }
+
+        /* --- Scroll Progress --- */
+        #progress {
+            position: fixed; top: 0; left: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 1000; transition: width 0.1s;
+        }
+
+        /* --- Background Canvas --- */
+        #main-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        /* --- Layout --- */
+        section {
+            min-height: 100vh; padding: 8vw;
+            display: flex; flex-direction: column; justify-content: center;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(2,2,5,0) 0%, rgba(2,2,5,0.9) 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 15vw, 10rem); margin: 0;
+            font-weight: 900; letter-spacing: -5px; line-height: 0.8;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .glass-panel {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 24px;
+            padding: 3rem; margin: 2rem 0; transition: 0.4s;
+        }
+
+        .glass-panel:hover { border-color: var(--primary); transform: scale(1.01); }
+
+        /* --- Animations --- */
+        #nn-box {
+            width: 100%; height: 500px; background: rgba(0,0,0,0.4);
+            border-radius: 20px; overflow: hidden; position: relative;
+        }
+
+        .simulation-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+        }
+
+        .label-tag {
+            display: inline-block; padding: 4px 12px; border-radius: 20px;
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;
+            background: var(--secondary); margin-bottom: 10px;
+        }
+
+        /* --- Data Comparison Table --- */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 20px; border-bottom: 1px solid var(--border); text-align: left; }
+        th { color: var(--primary); text-transform: uppercase; font-size: 0.8rem; }
+
+        footer { text-align: center; padding: 4rem; opacity: 0.4; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .simulation-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress"></div>
+    <canvas id="main-canvas"></canvas>
+
+    <section class="hero">
+        <div class="label-tag">Intelligence Reimagined</div>
+        <h1>P.I.M.L.</h1>
+        <p style="max-width: 500px; font-size: 1.2rem; opacity: 0.8;">
+            Transcending "Black Box" AI by embedding the deterministic laws of the physical universe into stochastic neural architectures.
+        </p>
+    </section>
+
+    <section id="theory">
+        <div class="glass-panel">
+            <h2>01. The Mathematical Marriage</h2>
+            <p>Traditional Machine Learning (ML) is purely <strong>inductive</strong>—it learns patterns from observations. Physics is <strong>deductive</strong>—it derives behavior from first principles. PIML is the synthesis of both.</p>
+            
+            <div style="text-align: center; margin: 40px 0;">
+                <span style="font-size: 2rem; color: var(--primary);">
+                    $$ \min_{\theta} \left[ \mathcal{L}_{obs}(y, \hat{y}) + \lambda \mathcal{L}_{phys}(\mathcal{F}(\hat{y})) + \mathcal{L}_{bc} \right] $$
+                </span>
+                <p style="font-size: 0.9rem; opacity: 0.6;">Where $\mathcal{F}$ represents the differential operator (e.g., $\frac{\partial}{\partial t} - \alpha \nabla^2$)</p>
+            </div>
+
+            <p>By penalizing the network when it violates physical laws, we achieve <strong>data efficiency</strong> (learning from 100 points instead of 1,000,000) and <strong>extrapolation</strong> (predicting behavior outside the training range).</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Pure Data-Driven AI</th>
+                    <th>Physics-Informed ML</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Data Needs</td>
+                    <td>Big Data Required</td>
+                    <td>Sparse/Small Data Capable</td>
+                </tr>
+                <tr>
+                    <td>Consistency</td>
+                    <td>Can violate mass/energy laws</td>
+                    <td>Guaranteed Physicality</td>
+                </tr>
+                <tr>
+                    <td>Generalization</td>
+                    <td>Fails outside training bounds</td>
+                    <td>Robust Extrapolation</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <div class="label-tag">Information Manifold</div>
+        <h2>02. Flow Dynamics</h2>
+        <p>In a PIML network, nodes aren't just weight-aggregators. They act as "Physical Checkpoints." Watch the data packets (white) flow through the constraint layers (purple).</p>
+        <div id="nn-box">
+            <canvas id="nn-canvas"></canvas>
+        </div>
+    </section>
+
+    <section>
+        <div class="label-tag">Live Experiment</div>
+        <h2>03. The Digital Twin Constraint</h2>
+        <p>Drag the <b>Constraint Hub</b> (the glowing circle). The blue particle represents a PIML-guided drone. Notice how it follows your command but resists "unphysical" sudden movements to preserve its structural integrity (momentum conservation).</p>
+        
+        <div class="simulation-container">
+            <div class="glass-panel">
+                <canvas id="sim-canvas" style="width: 100%; height: 300px;"></canvas>
+                <div style="margin-top: 15px;">
+                    <label>Inertia Bias: </label>
+                    <input type="range" id="inertia" min="0.01" max="0.3" step="0.01" value="0.05">
+                </div>
+            </div>
+            <div class="glass-panel">
+                <h3>The Experiment: PINN Burgers' Equation</h3>
+                <p>A classic PIML benchmark involves solving the Burgers' equation without a mesh. The neural network learns the shockwave propagation of a fluid by treating space and time coordinates as input features.</p>
+                <div style="color: var(--accent);">
+                    $$ \frac{\partial u}{\partial t} + u \frac{\partial u}{\partial x} = \nu \frac{\partial^2 u}{\partial x^2} $$
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>04. Historical Milestones</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div class="glass-panel">
+                <h4>2017: The Genesis</h4>
+                <p>Raissi, Perdikaris, and Karniadakis introduce <b>PINNs</b>, demonstrating that NNs can act as PDE solvers by leveraging Automatic Differentiation.</p>
+            </div>
+            <div class="glass-panel">
+                <h4>2020: Operator Learning</h4>
+                <p>DeepONet and FNO emerge, allowing models to learn the mapping between entire function spaces, not just point-wise solutions.</p>
+            </div>
+            <div class="glass-panel">
+                <h4>2024+: Real-World Fusion</h4>
+                <p>PIML is now used by NASA for orbital mechanics and by Tesla/SpaceX for real-time aerodynamic stress modeling.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 | ARCHITECTED BY GEMINI | PHYSICS IS THE ULTIMATE REGULARIZER
+    </footer>
+
+    <script>
+        // --- 1. THREE.JS: THE DATA MANIFOLD ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('main-canvas'), alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const geo = new THREE.TorusKnotGeometry(10, 3, 200, 32);
+        const mat = new THREE.MeshPhongMaterial({ 
+            color: 0x7000ff, wireframe: true, shininess: 100, 
+            transparent: true, opacity: 0.15 
+        });
+        const knot = new THREE.Mesh(geo, mat);
+        scene.add(knot);
+
+        const light = new THREE.PointLight(0x00f2ff, 1, 100);
+        light.position.set(10, 10, 10);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+
+        camera.position.z = 25;
+
+        let mX = 0, mY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mX = (e.clientX / window.innerWidth) - 0.5;
+            mY = (e.clientY / window.innerHeight) - 0.5;
+            // Scroll Progress
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById("progress").style.width = (winScroll / height) * 100 + "%";
+        });
+
+        function animateBg() {
+            requestAnimationFrame(animateBg);
+            knot.rotation.x += 0.002;
+            knot.rotation.y += 0.003;
+            knot.position.x = THREE.MathUtils.lerp(knot.position.x, mX * 5, 0.05);
+            knot.position.y = THREE.MathUtils.lerp(knot.position.y, -mY * 5, 0.05);
+            renderer.render(scene, camera);
+        }
+        animateBg();
+
+        // --- 2. NN FLOW ANIMATION ---
+        const nnCanvas = document.getElementById('nn-canvas');
+        const nctx = nnCanvas.getContext('2d');
+        let nW, nH;
+        
+        function resizeNN() {
+            nW = nnCanvas.parentElement.clientWidth;
+            nH = nnCanvas.parentElement.clientHeight;
+            nnCanvas.width = nW; nnCanvas.height = nH;
+        }
+        resizeNN();
+
+        const layers = [4, 6, 6, 3];
+        const nodes = [];
+        const particles = [];
+
+        layers.forEach((count, lIdx) => {
+            for(let i=0; i<count; i++) {
+                nodes.push({
+                    x: (lIdx + 0.5) * (nW / layers.length),
+                    y: (i + 0.5) * (nH / count),
+                    layer: lIdx
+                });
+            }
+        });
+
+        class Packet {
+            constructor() { this.init(); }
+            init() {
+                this.lIdx = 0;
+                const startNodes = nodes.filter(n => n.layer === 0);
+                this.currentNode = startNodes[Math.floor(Math.random() * startNodes.length)];
+                this.progress = 0;
+                this.speed = 0.02 + Math.random() * 0.02;
+                this.targetNode = this.getTarget();
+            }
+            getTarget() {
+                const nextNodes = nodes.filter(n => n.layer === this.lIdx + 1);
+                return nextNodes[Math.floor(Math.random() * nextNodes.length)];
+            }
+            update() {
+                this.progress += this.speed;
+                if(this.progress >= 1) {
+                    this.lIdx++;
+                    if(this.lIdx >= layers.length - 1) { this.init(); }
+                    else {
+                        this.currentNode = this.targetNode;
+                        this.targetNode = this.getTarget();
+                        this.progress = 0;
+                    }
+                }
+            }
+            draw() {
+                const x = this.currentNode.x + (this.targetNode.x - this.currentNode.x) * this.progress;
+                const y = this.currentNode.y + (this.targetNode.y - this.currentNode.y) * this.progress;
+                nctx.fillStyle = '#fff';
+                nctx.beginPath(); nctx.arc(x, y, 3, 0, Math.PI*2); nctx.fill();
+            }
+        }
+
+        for(let i=0; i<40; i++) particles.push(new Packet());
+
+        function animateNN() {
+            nctx.fillStyle = 'rgba(2, 2, 5, 0.2)';
+            nctx.fillRect(0,0,nW,nH);
+            
+            nctx.strokeStyle = 'rgba(112, 0, 255, 0.2)';
+            nodes.forEach(n => {
+                nodes.forEach(n2 => {
+                    if(n2.layer === n.layer + 1) {
+                        nctx.beginPath(); nctx.moveTo(n.x, n.y); nctx.lineTo(n2.x, n2.y); nctx.stroke();
+                    }
+                });
+                nctx.fillStyle = n.layer === 0 ? varColor('--primary') : varColor('--secondary');
+                nctx.beginPath(); nctx.arc(n.x, n.y, 6, 0, Math.PI*2); nctx.fill();
+            });
+
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateNN);
+        }
+        function varColor(v) { return getComputedStyle(document.documentElement).getPropertyValue(v); }
+        animateNN();
+
+        // --- 3. PHYSICS SIMULATION ---
+        const sCanvas = document.getElementById('sim-canvas');
+        const sctx = sCanvas.getContext('2d');
+        let sW, sH, mouseS = {x:0, y:0};
+        let drone = {x: 100, y: 100, vx: 0, vy: 0};
+
+        sCanvas.addEventListener('mousemove', (e) => {
+            const rect = sCanvas.getBoundingClientRect();
+            mouseS.x = e.clientX - rect.left;
+            mouseS.y = e.clientY - rect.top;
+        });
+
+        function animateSim() {
+            sW = sCanvas.clientWidth; sH = sCanvas.clientHeight;
+            if(sCanvas.width !== sW) { sCanvas.width = sW; sCanvas.height = sH; }
+
+            const k = parseFloat(document.getElementById('inertia').value);
+            // Physics Law: Hooke's Law with Damping (F = -kx - cv)
+            let ax = (mouseS.x - drone.x) * k;
+            let ay = (mouseS.y - drone.y) * k;
+            
+            drone.vx = (drone.vx + ax) * 0.95;
+            drone.vy = (drone.vy + ay) * 0.95;
+            drone.x += drone.vx;
+            drone.y += drone.vy;
+
+            sctx.clearRect(0,0,sW,sH);
+            
+            // Target
+            sctx.strokeStyle = '#ff007f';
+            sctx.beginPath(); sctx.arc(mouseS.x, mouseS.y, 20, 0, Math.PI*2); sctx.stroke();
+
+            // Drone
+            sctx.fillStyle = '#00f2ff';
+            sctx.shadowBlur = 15; sctx.shadowColor = '#00f2ff';
+            sctx.beginPath(); sctx.arc(drone.x, drone.y, 10, 0, Math.PI*2); sctx.fill();
+            sctx.shadowBlur = 0;
+
+            requestAnimationFrame(animateSim);
+        }
+        animateSim();
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            resizeNN();
+        });
+    </script>
+</body>
+</html>
